@@ -1,0 +1,51 @@
+<app-navbar />
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Delicious Food, <span class="highlight">Delivered Fast</span></h1>
+      <p>The Full Stop to your Cravings</p>
+      <div class="hero-actions">
+        <a routerLink="/register" class="btn btn-primary btn-lg">Get Started</a>
+        <a routerLink="/login" class="btn btn-outline btn-lg">Sign In</a>
+      </div>
+    </div>
+    <div class="hero-image">🍽️🍔🌮🍜</div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title text-center">Why Choose HungerHalt?</h2>
+    <div class="grid grid-4">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <div class="feature-icon">{{ f.icon }}</div>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <div class="container">
+    <h2 class="section-title text-center">How It Works</h2>
+    <div class="steps">
+      @for (step of steps; track step.num) {
+        <div class="step">
+          <div class="step-num">{{ step.num }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 HungerHalt. Built with ❤️</p>
+  </div>
+</footer>

@@ -1,0 +1,120 @@
+.checkout-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+@media (max-width: 768px) { .checkout-layout { grid-template-columns: 1fr; } }
+
+/* ── Order Items ── */
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+}
+.order-item span:last-child { font-weight: 600; color: var(--text); }
+.order-item:last-of-type { border-bottom: none; }
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 16px 0 0;
+  border-top: 2px solid var(--border);
+  margin-top: 8px;
+  color: var(--text);
+}
+.order-total span:last-child { color: var(--primary); }
+
+/* ── Price breakdown rows (mirrors cart page) ── */
+.summary-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.hint-row { font-size: 12px; }
+.free-delivery { color: var(--success); font-weight: 700; }
+.discount-row  { color: var(--success); }
+.discount-amount { font-weight: 700; }
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 14px 0 0;
+  border-top: 2px solid var(--border);
+  margin-top: 8px;
+  color: var(--text);
+}
+.summary-total span:last-child { color: var(--primary); }
+
+.savings-badge {
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: var(--radius);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 12px;
+  margin-top: 10px;
+}
+
+/* Inline spinner */
+.spinner-sm {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.place-btn { display: flex; align-items: center; }
+
+/* ── Full-width button ── */
+.w-full { width: 100%; justify-content: center; margin-top: 16px; }
+
+/* ── Form Textarea ── */
+textarea.form-control {
+  resize: vertical;
+  background: var(--bg-card);
+  color: var(--text);
+  border-color: var(--border);
+}
+textarea.form-control:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(34,197,94,0.15); }
+
+/* ── Card overrides for dark mode ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.card-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 700;
+}
+.card-body { color: var(--text); }
+
+/* ── Form label ── */
+.form-label { color: var(--text); font-weight: 600; }
+.form-control {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+.form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(34,197,94,0.15); }
+.form-control::placeholder { color: var(--text-muted); }

@@ -1,0 +1,67 @@
+Node.js version v25.2.1 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+[33m>[39m Building...
+[32m√[39m Building...
+Application bundle generation failed. [9.348 seconds] - 2026-05-22T10:01:39.993Z
+
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: StarRatingComponent is not used within the template of EarningsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/delivery/earnings/earnings.component.ts:22:43:
+[37m      22 │ ...[CommonModule, NavbarComponent, [32mStarRatingComponent[37m, AppDatePipe],
+         ╵                                    [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS18048: 'items' is possibly 'undefined'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/restaurant/order-management/order-management.component.ts:41:9:
+[37m      41 │     if (![32mitems[37m.length) return '';
+         ╵          [32m~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS18048: 'items' is possibly 'undefined'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/restaurant/order-management/order-management.component.ts:42:18:
+[37m      42 │     const total = [32mitems[37m.reduce((s, i) => s + i.quantity, 0);
+         ╵                   [32m~~~~~[0m
+
+[39m[22m
+Watch mode enabled. Watching for file changes...
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                        [2m | [22m[1mRaw size[22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                       [2m | [22m[36m29.25 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                         [2m | [22m[36m14.86 kB[39m[2m | [22m
+[32mchunk-6UBPH3PN.js[39m  [2m | [22m[2m-[22m                            [2m | [22m [36m6.26 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m                [2m | [22m[1m50.37 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                        [2m | [22m[1mRaw size[22m
+[32mchunk-EEFAEVE3.js[39m  [2m | [22m[2massigned-orders-component[22m    [2m | [22m[36m74.29 kB[39m[2m | [22m
+[32mchunk-PXFMJCX6.js[39m  [2m | [22m[2mmenu-management-component[22m    [2m | [22m[36m60.81 kB[39m[2m | [22m
+[32mchunk-FG5JL344.js[39m  [2m | [22m[2mrestaurant-approval-component[22m[2m | [22m[36m60.19 kB[39m[2m | [22m
+[32mchunk-6YXRXHKW.js[39m  [2m | [22m[2morder-tracking-component[22m     [2m | [22m[36m55.50 kB[39m[2m | [22m
+[32mchunk-ZZ47F43V.js[39m  [2m | [22m[2mpayment-component[22m            [2m | [22m[36m48.09 kB[39m[2m | [22m
+[32mchunk-RFX2NFWN.js[39m  [2m | [22m[2mrestaurant-listing-component[22m [2m | [22m[36m47.67 kB[39m[2m | [22m
+[32mchunk-YOBZQ2QZ.js[39m  [2m | [22m[2morder-management-component[22m   [2m | [22m[36m44.36 kB[39m[2m | [22m
+[32mchunk-XSCFFBTK.js[39m  [2m | [22m[2mcart-component[22m               [2m | [22m[36m40.09 kB[39m[2m | [22m
+[32mchunk-IQMPBEUX.js[39m  [2m | [22m[2madmin-orders-component[22m       [2m | [22m[36m37.75 kB[39m[2m | [22m
+[32mchunk-HGH4Q2RI.js[39m  [2m | [22m[2muser-management-component[22m    [2m | [22m[36m33.54 kB[39m[2m | [22m
+[32mchunk-KW6YJEET.js[39m  [2m | [22m[2morder-history-component[22m      [2m | [22m[36m33.52 kB[39m[2m | [22m
+[32mchunk-QRQ4H6BB.js[39m  [2m | [22m[2m-[22m                            [2m | [22m[36m31.29 kB[39m[2m | [22m
+[32mchunk-73BLQUVC.js[39m  [2m | [22m[2mprofile-component[22m            [2m | [22m[36m30.74 kB[39m[2m | [22m
+[32mchunk-5XB4UXXT.js[39m  [2m | [22m[2madmin-dashboard-component[22m    [2m | [22m[36m30.69 kB[39m[2m | [22m
+[32mchunk-DNOYZEGI.js[39m  [2m | [22m[2mcheckout-component[22m           [2m | [22m[36m30.11 kB[39m[2m | [22m
+[2m...and 17 more lazy chunks files. Use "--verbose" to show all the files.[22m
+
+Application bundle generation complete. [5.654 seconds] - 2026-05-22T10:02:53.718Z
+
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: StarRatingComponent is not used within the template of EarningsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/delivery/earnings/earnings.component.ts:22:43:
+[37m      22 │ ...[CommonModule, NavbarComponent, [32mStarRatingComponent[37m, AppDatePipe],
+         ╵                                    [32m~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m

@@ -1,0 +1,276 @@
+<app-navbar />
+<div class="page">
+  <div class="container">
+    <h1 class="section-title">Deliveries</h1>
+
+    @if (approved() === null) {
+      <div class="loading-overlay"><div class="spinner"></div></div>
+    } @else if (approved() === false) {
+      <div class="empty-state" style="margin-top:40px">
+        <div class="empty-state-icon">⏳</div>
+        <div class="empty-state-title">Account Pending Approval</div>
+        <p class="text-muted">Your account is under review by the admin. Once approved, you can start accepting delivery orders.</p>
+      </div>
+    } @else {
+
+    @if (error()) { <div class="alert alert-error">{{ error() }}</div> }
+    @if (acceptSuccess()) { <div class="alert alert-success">{{ acceptSuccess() }}</div> }
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn" [class.active]="activeTab() === 'available'"
+              (click)="activeTab.set('available')">
+        🛒 Available Orders
+        @if (!loadingAvailable() && availableOrders().length > 0) {
+          <span class="tab-count">{{ availableOrders().length }}</span>
+        }
+      </button>
+      <button class="tab-btn" [class.active]="activeTab() === 'my-deliveries'"
+              (click)="activeTab.set('my-deliveries')">
+        🚚 My Deliveries
+        @if (!loadingMine() && agentOrders().length > 0) {
+          <span class="tab-count">{{ agentOrders().length }}</span>
+        }
+      </button>
+      <button class="tab-btn" [class.active]="activeTab() === 'completed'"
+              (click)="activeTab.set('completed')">
+        ✅ Completed
+        @if (!loadingMine() && completedOrders().length > 0) {
+          <span class="tab-count tab-count-success">{{ completedOrders().length }}</span>
+        }
+      </button>
+    </div>
+
+    <!-- ── Available Orders Tab ─────────────────────────────────────── -->
+    @if (activeTab() === 'available') {
+      @if (loadingAvailable()) {
+        <div class="loading-overlay"><div class="spinner"></div></div>
+      } @else if (availableOrders().length === 0) {
+        <div class="empty-state">
+          <div class="empty-state-icon">🏪</div>
+          <div class="empty-state-title">No orders available right now</div>
+          <p class="text-muted">Check back soon — orders ready for pickup will appear here</p>
+          <button class="btn btn-outline mt-2" (click)="loadAvailableOrders()">Refresh</button>
+        </div>
+      } @else {
+        <div class="available-header">
+          <p class="text-muted">Orders confirmed by restaurants and waiting for a delivery agent</p>
+          <button class="btn btn-outline btn-sm" (click)="loadAvailableOrders()">↻ Refresh</button>
+        </div>
+        <div class="delivery-list">
+          @for (order of availableOrders(); track order.orderId) {
+            <div class="delivery-card available-card">
+              <div class="delivery-card-header">
+                <div>
+                  <h3>Order #{{ order.orderId }}</h3>
+                  <p class="customer-label">👤 {{ order.customerName || 'Customer' }}</p>
+                  <p class="text-muted text-sm">{{ order.createdAt | appDate }}</p>
+                </div>
+                <span class="badge" [class]="order.status === 'PREPARING' ? 'badge-accent' : 'badge-primary'">
+                  {{ order.status === 'PREPARING' ? 'Ready for Pickup' : 'Accepted by Restaurant' }}
+                </span>
+              </div>
+
+              <div class="delivery-info">
+                <div class="info-row">
+                  <span class="info-icon">🏪</span>
+                  <span>Pickup from: {{ restaurantService.getName(order.restaurantId) }}</span>
+                </div>
+                @if (order.deliveryAddress) {
+                  <div class="info-row">
+                    <span class="info-icon">📍</span>
+                    <span>Deliver to: <strong>{{ order.deliveryAddress }}{{ order.pincode ? ' — ' + order.pincode : '' }}</strong></span>
+                  </div>
+                }
+                <div class="info-row">
+                  <span class="info-icon">💰</span>
+                  <span>Order value: ₹{{ order.totalAmount }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon">🕐</span>
+                  <span>Your ETA:
+                    <select class="eta-select"
+                            [value]="getEta(order.orderId)"
+                            (change)="setEta(order.orderId, +$any($event.target).value)">
+                      @for (opt of etaOptions; track opt) {
+                        <option [value]="opt">{{ opt }} min</option>
+                      }
+                    </select>
+                  </span>
+                </div>
+              </div>
+
+              <div class="delivery-actions">
+                <button class="btn btn-primary accept-btn"
+                        [disabled]="acceptingId() === order.orderId"
+                        (click)="acceptOrder(order)">
+                  @if (acceptingId() === order.orderId) {
+                    <span class="spinner-sm"></span> Accepting...
+                  } @else {
+                    ✅ Accept ({{ getEta(order.orderId) }} min ETA)
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <!-- ── My Deliveries Tab ────────────────────────────────────────── -->
+    @if (activeTab() === 'my-deliveries') {
+      @if (loadingMine()) {
+        <div class="loading-overlay"><div class="spinner"></div></div>
+      } @else if (agentOrders().length === 0) {
+        <div class="empty-state">
+          <div class="empty-state-icon">🚚</div>
+          <div class="empty-state-title">No active deliveries</div>
+          <p class="text-muted">Accept an order from the Available tab to get started</p>
+          <button class="btn btn-primary mt-2" (click)="activeTab.set('available')">View Available Orders</button>
+        </div>
+      } @else {
+        <div class="delivery-list">
+          @for (view of agentOrders(); track view.delivery.deliveryId) {
+            <div class="delivery-card">
+
+              <div class="delivery-card-header">
+                <div>
+                  <h3>Order #{{ view.delivery.orderId }}</h3>
+                  <p class="customer-label">👤 {{ customerLabel(view) }}</p>
+                  <p class="text-muted text-sm">{{ pickupRestaurant(view) }}</p>
+                </div>
+                <span class="badge" [class]="'badge-' + deliveryStatusClass(view.delivery.status)">
+                  {{ deliveryStatusLabel(view.delivery.status) }}
+                </span>
+              </div>
+
+              <div class="delivery-info">
+                <div class="info-row">
+                  <span class="info-icon">🏪</span>
+                  <span>Pickup from: {{ pickupRestaurant(view) }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon">📍</span>
+                  <span>Deliver to: <strong>{{ deliveryAddress(view) }}</strong></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon">🕐</span>
+                  <span>ETA: {{ formatOrderEta(view) }}</span>
+                </div>
+                @if (view.order) {
+                  <div class="info-row">
+                    <span class="info-icon">💰</span>
+                    <span>Order value: ₹{{ view.order.totalAmount }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="delivery-actions">
+                @if (view.delivery.status === 'ASSIGNED') {
+                  <button class="btn btn-primary" (click)="markPickedUp(view)">
+                    ✅ Mark Picked Up
+                  </button>
+                }
+
+                @if (view.delivery.status === 'PICKED_UP') {
+                  <button class="btn btn-primary" (click)="markOutForDelivery(view)">
+                    🛵 Out for Delivery
+                  </button>
+                  <a [routerLink]="['/delivery/otp', view.delivery.orderId]" class="btn btn-success">
+                    🔐 Verify OTP &amp; Deliver
+                  </a>
+                }
+
+                @if (view.delivery.status === 'OUT_FOR_DELIVERY') {
+                  <a [routerLink]="['/delivery/otp', view.delivery.orderId]" class="btn btn-success">
+                    🔐 Verify OTP &amp; Deliver
+                  </a>
+                }
+
+                @if (sharingLocationFor() === view.delivery.orderId) {
+                  <button class="btn btn-location-active" (click)="stopSharingLocation()">
+                    <span class="location-dot"></span> Sharing Location — Stop
+                  </button>
+                } @else {
+                  <button class="btn btn-location" (click)="startSharingLocation(view.delivery.orderId)">
+                    📍 Share My Location
+                  </button>
+                }
+              </div>
+
+              @if (locationError() && sharingLocationFor() === view.delivery.orderId) {
+                <p class="location-error">⚠️ {{ locationError() }}</p>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <!-- ── Completed Deliveries Tab ──────────────────────────────────── -->
+    @if (activeTab() === 'completed') {
+      @if (loadingMine()) {
+        <div class="loading-overlay"><div class="spinner"></div></div>
+      } @else if (completedOrders().length === 0) {
+        <div class="empty-state">
+          <div class="empty-state-icon">✅</div>
+          <div class="empty-state-title">No completed deliveries yet</div>
+          <p class="text-muted">Your delivered orders will appear here</p>
+        </div>
+      } @else {
+        <!-- Earnings summary -->
+        <div class="earnings-summary">
+          <div class="earnings-stat">
+            <span class="earnings-label">Total Deliveries</span>
+            <span class="earnings-value">{{ completedOrders().length }}</span>
+          </div>
+          <div class="earnings-divider"></div>
+          <div class="earnings-stat">
+            <span class="earnings-label">Total Order Value</span>
+            <span class="earnings-value earnings-amount">₹{{ totalEarnings | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <div class="delivery-list">
+          @for (view of completedOrders(); track view.delivery.deliveryId) {
+            <div class="delivery-card completed-card">
+
+              <div class="delivery-card-header">
+                <div>
+                  <h3>Order #{{ view.delivery.orderId }}</h3>
+                  <p class="customer-label">👤 {{ customerLabel(view) }}</p>
+                  <p class="text-muted text-sm">{{ pickupRestaurant(view) }}</p>
+                </div>
+                <span class="badge badge-success">✅ Delivered</span>
+              </div>
+
+              <div class="delivery-info">
+                <div class="info-row">
+                  <span class="info-icon">🏪</span>
+                  <span>Picked up from: {{ pickupRestaurant(view) }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon">📍</span>
+                  <span>Delivered to: <strong>{{ deliveryAddress(view) }}</strong></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon">🕐</span>
+                  <span>Delivered at: <strong>{{ deliveredAt(view) }}</strong></span>
+                </div>
+                @if (view.order) {
+                  <div class="info-row">
+                    <span class="info-icon">💰</span>
+                    <span>Order value: <strong>₹{{ view.order.totalAmount }}</strong></span>
+                  </div>
+                }
+              </div>
+
+            </div>
+          }
+        </div>
+      }
+    }
+
+    } <!-- end @else approved -->
+  </div>
+</div>

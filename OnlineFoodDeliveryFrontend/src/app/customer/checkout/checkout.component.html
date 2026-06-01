@@ -1,0 +1,109 @@
+<app-navbar />
+<div class="page">
+  <div class="container">
+    <h1 class="section-title">Checkout</h1>
+    @if (error()) { <div class="alert alert-error">{{ error() }}</div> }
+
+    <div class="checkout-layout">
+
+      <!-- ── Delivery Details ──────────────────────────────────────── -->
+      <div class="checkout-form">
+        <div class="card">
+          <div class="card-header">Delivery Details</div>
+          <div class="card-body">
+            <form [formGroup]="form">
+              <div class="form-group">
+                <label class="form-label">Delivery Address</label>
+                <textarea formControlName="deliveryAddress" class="form-control" rows="3"
+                          placeholder="Enter delivery address"></textarea>
+                @if (form.get('deliveryAddress')?.invalid && form.get('deliveryAddress')?.touched) {
+                  <span class="form-error">Delivery address is required</span>
+                }
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pincode</label>
+                <input type="text" formControlName="pincode" class="form-control" placeholder="6-digit pincode">
+                @if (form.get('pincode')?.invalid && form.get('pincode')?.touched) {
+                  <span class="form-error">Enter valid 6-digit pincode</span>
+                }
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Order Summary ─────────────────────────────────────────── -->
+      <div class="checkout-summary">
+        <div class="card">
+          <div class="card-header">Order Summary</div>
+          <div class="card-body">
+
+            <!-- Items list -->
+            @for (item of cart$.cartItems(); track item.item.itemId) {
+              <div class="order-item">
+                <span>{{ item.item.name }} × {{ item.quantity }}</span>
+                <span>₹{{ item.item.price * item.quantity }}</span>
+              </div>
+            }
+
+            <div class="summary-divider"></div>
+
+            <!-- Price breakdown -->
+            <div class="summary-row">
+              <span>Subtotal ({{ cart$.totalItems() }} items)</span>
+              <span>₹{{ subtotal }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              @if (deliveryFee === 0) {
+                <span class="free-delivery">FREE 🎉</span>
+              } @else {
+                <span>₹{{ deliveryFee }}</span>
+              }
+            </div>
+            @if (subtotal < 500) {
+              <div class="summary-row hint-row">
+                <span>Add ₹{{ 500 - subtotal }} more for free delivery</span>
+              </div>
+            }
+            <div class="summary-row">
+              <span>Taxes (5%)</span>
+              <span>₹{{ taxAmount }}</span>
+            </div>
+            @if (discountAmount > 0) {
+              <div class="summary-row discount-row">
+                <span>🏷️ Coupon ({{ couponCode }})</span>
+                <span class="discount-amount">− ₹{{ discountAmount }}</span>
+              </div>
+            }
+            @if (isFirstOrder && discountAmount === 0) {
+              <div class="summary-row discount-row">
+                <span>🎁 First Order Discount (10%)</span>
+                <span class="discount-amount">− ₹{{ firstOrderDiscount }}</span>
+              </div>
+            }
+
+            <div class="summary-total">
+              <span>Total</span>
+              <span>₹{{ finalTotal }}</span>
+            </div>
+
+            @if (discountAmount > 0) {
+              <div class="savings-badge">🎉 You're saving ₹{{ discountAmount }} on this order!</div>
+            }
+            @if (isFirstOrder && discountAmount === 0) {
+              <div class="savings-badge">🎉 First order bonus — 10% off applied automatically!</div>
+            }
+
+            <button class="btn btn-primary w-full place-btn"
+                    (click)="placeOrder()" [disabled]="loading()">
+              @if (loading()) { <span class="spinner-sm"></span> Placing Order… }
+              @else { Place Order }
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

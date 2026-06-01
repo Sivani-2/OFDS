@@ -1,0 +1,200 @@
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  width: fit-content;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--text); background: var(--bg); }
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tab-count {
+  background: rgba(255,255,255,0.25);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.tab-btn:not(.active) .tab-count {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Green count badge for the Completed tab */
+.tab-count-success {
+  background: var(--success, #22c55e) !important;
+  color: #fff !important;
+}
+
+/* ── Available header ── */
+.available-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* ── Cards ── */
+.delivery-list { display: flex; flex-direction: column; gap: 20px; }
+
+.delivery-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+  transition: box-shadow 0.2s;
+}
+.delivery-card:hover { box-shadow: var(--shadow-lg); }
+
+.available-card {
+  border-left-color: #f59e0b;
+}
+
+.completed-card {
+  border-left-color: var(--success, #22c55e);
+  opacity: 0.92;
+}
+.completed-card:hover { opacity: 1; }
+
+/* ── Earnings summary bar ── */
+.earnings-summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--success, #22c55e);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.earnings-stat { display: flex; flex-direction: column; gap: 2px; }
+.earnings-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.earnings-value { font-size: 22px; font-weight: 800; color: var(--text); }
+.earnings-amount { color: var(--success, #22c55e); }
+.earnings-divider { width: 1px; height: 40px; background: var(--border); }
+
+.delivery-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.delivery-card-header h3 { font-size: 18px; font-weight: 700; }
+.customer-label { font-size: 14px; font-weight: 700; color: var(--primary); margin: 3px 0 2px; }
+
+.delivery-info { margin-bottom: 16px; }
+.info-row { display: flex; gap: 12px; padding: 6px 0; font-size: 14px; }
+.info-icon { width: 20px; text-align: center; }
+
+.delivery-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* ── Accept button ── */
+.accept-btn {
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Inline spinner for accept button */
+.spinner-sm {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Location buttons ── */
+.btn-location {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-location:hover { background: var(--primary); color: #fff; }
+
+.btn-location-active {
+  background: #22c55e;
+  border: 2px solid #22c55e;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-dot {
+  width: 8px; height: 8px;
+  background: var(--bg-card);
+  border-radius: 50%;
+  animation: pulse-dot 1s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+.location-error { color: var(--error, #dc2626); font-size: 13px; margin-top: 8px; }
+
+/* ── ETA selector ── */
+.eta-select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 4px;
+}
+.eta-select:focus { outline: none; border-color: var(--primary); }
+
+.mt-2 { margin-top: 16px; }
+
+@media (max-width: 480px) {
+  .tabs { width: 100%; }
+  .tab-btn { flex: 1; justify-content: center; padding: 10px 12px; }
+  .available-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

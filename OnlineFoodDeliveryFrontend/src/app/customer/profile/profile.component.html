@@ -1,0 +1,104 @@
+<app-navbar />
+
+<div class="page">
+  <div class="container">
+    <div class="profile-wrapper">
+
+      <!-- Avatar card -->
+      <div class="profile-card card">
+        <div class="profile-avatar">{{ profile()?.name?.charAt(0)?.toUpperCase() || '?' }}</div>
+        <h2>{{ profile()?.name || 'Loading…' }}</h2>
+        <p class="profile-email text-muted">{{ profile()?.email }}</p>
+        <span class="badge {{ roleBadgeClass }}">{{ roleLabel }}</span>
+      </div>
+
+      <!-- Details / Edit card -->
+      <div class="card">
+        <div class="card-header profile-card-header">
+          <span>Profile Details</span>
+          @if (!editing()) {
+            <button class="btn btn-outline btn-sm" (click)="startEdit()">✏️ Edit</button>
+          }
+        </div>
+
+        <div class="card-body">
+          @if (success()) {
+            <div class="alert alert-success">✅ {{ success() }}</div>
+          }
+          @if (error()) {
+            <div class="alert alert-error">⚠️ {{ error() }}</div>
+          }
+
+          <!-- ── Edit Form ── -->
+          @if (editing()) {
+            <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input type="text" formControlName="name" class="form-control"
+                       placeholder="Enter your full name"
+                       [class.error]="form.get('name')?.invalid && form.get('name')?.touched">
+                @if (form.get('name')?.invalid && form.get('name')?.touched) {
+                  <span class="form-error">Name is required.</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" formControlName="phone" class="form-control"
+                       placeholder="10-digit mobile number"
+                       [class.error]="form.get('phone')?.invalid && form.get('phone')?.touched">
+                @if (form.get('phone')?.invalid && form.get('phone')?.touched) {
+                  <span class="form-error">Enter a valid 10-digit mobile number starting with 6–9.</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Address</label>
+                <textarea formControlName="address" class="form-control"
+                          rows="2" placeholder="Your address"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="loading()">
+                  @if (loading()) { <span class="btn-spinner"></span> }
+                  {{ loading() ? 'Saving…' : 'Save Changes' }}
+                </button>
+                <button type="button" class="btn btn-outline" (click)="cancelEdit()" [disabled]="loading()">
+                  Cancel
+                </button>
+              </div>
+            </form>
+
+          } @else {
+            <!-- ── View Mode ── -->
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Name</span>
+                <span>{{ profile()?.name || '—' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <span>{{ profile()?.email || '—' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Phone</span>
+                <span>{{ profile()?.phone || '—' }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Address</span>
+                <span>{{ profile()?.address || '—' }}</span>
+              </div>
+            </div>
+
+            <div class="profile-footer-actions">
+              <button class="btn btn-primary btn-sm" (click)="startEdit()">✏️ Edit Profile</button>
+              <button class="btn btn-danger btn-sm" (click)="logout()">Logout</button>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

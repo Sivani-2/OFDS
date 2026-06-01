@@ -1,0 +1,100 @@
+<app-navbar />
+<div class="page">
+  <div class="container">
+    <h1 class="section-title">Order History</h1>
+
+    @if (loading()) {
+      <div class="loading-overlay"><div class="spinner"></div></div>
+    } @else if (orders().length === 0) {
+      <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <div class="empty-state-title">No orders yet</div>
+        <p class="text-muted">Place your first order to get started</p>
+        <a routerLink="/customer/restaurants" class="btn btn-primary mt-2">Order Now</a>
+      </div>
+    } @else {
+      <div class="orders-list">
+        @for (order of orders(); track order.orderId) {
+          <div class="order-card">
+            <div class="order-card-header">
+              <div>
+                <h3>Order #{{ order.orderId }}</h3>
+                <p class="text-muted text-sm">{{ restaurantService.getName(order.restaurantId) }}</p>
+                <p class="text-muted text-sm">{{ order.createdAt | appDate }}</p>
+              </div>
+              <div class="order-card-right">
+                <span class="badge" [class]="'badge-' + statusClass(effectiveOrderStatus(order))">
+                  {{ effectiveOrderStatus(order) }}
+                </span>
+                <span class="order-amount">₹{{ order.totalAmount }}</span>
+              </div>
+            </div>
+
+            <!-- Price breakdown -->
+            <div class="order-breakdown">
+              <span class="breakdown-item">Subtotal: ₹{{ order.subtotal }}</span>
+              @if (order.discountAmount > 0) {
+                <span class="breakdown-item discount">Discount: −₹{{ order.discountAmount }}</span>
+              }
+              <span class="breakdown-item">Tax: ₹{{ (order.sgst || 0) + (order.cgst || 0) }}</span>
+              <span class="breakdown-item">Delivery: ₹{{ order.deliveryCharge }}</span>
+              @if (order.couponCode) {
+                <span class="breakdown-item coupon-tag">🏷️ {{ order.couponCode }}</span>
+              }
+            </div>
+
+            <!-- ── Review Section — shown for all delivered orders (incl. rating already set) ── -->
+            @if (order.status === 'DELIVERED' || order.rating || submittedRatings[order.orderId]) {
+              <div class="rating-section">
+                @if (order.rating || submittedRatings[order.orderId]) {
+                  <!-- Already reviewed -->
+                  <div class="rating-done">
+                    <app-star-rating [value]="order.rating || pendingRatings[order.orderId]" [readonly]="true" />
+                    @if (getSavedReview(order.orderId)) {
+                      <span class="review-saved">"{{ getSavedReview(order.orderId) }}"</span>
+                    } @else {
+                      <span class="rating-thanks">Thanks for your feedback!</span>
+                    }
+                  </div>
+                } @else {
+                  <!-- Review input -->
+                  <p class="rating-label">⭐ How was your order?</p>
+                  <div class="review-form">
+                    <app-star-rating
+                      [value]="pendingRatings[order.orderId] || 0"
+                      (ratingChange)="pendingRatings[order.orderId] = $event" />
+                    @if (pendingRatings[order.orderId]) {
+                      <textarea
+                        class="review-input"
+                        rows="2"
+                        placeholder="Share your experience (optional)…"
+                        [(ngModel)]="pendingReviews[order.orderId]">
+                      </textarea>
+                      <button class="btn btn-primary btn-sm" (click)="submitRating(order)">
+                        Submit Review
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            }
+
+            <div class="order-card-actions">
+              <a [routerLink]="['/customer/track', order.orderId]" class="btn btn-outline btn-sm">Track Order</a>
+              @if (effectiveOrderStatus(order) === 'DELIVERED') {
+                <a [routerLink]="['/customer/restaurants', order.restaurantId]" class="btn btn-primary btn-sm">Reorder</a>
+              }
+              @if (canCancel(effectiveOrderStatus(order))) {
+                <button class="btn btn-danger btn-sm"
+                        [disabled]="cancellingIds().has(order.orderId)"
+                        (click)="cancelOrder(order)">
+                  {{ cancellingIds().has(order.orderId) ? 'Cancelling…' : 'Cancel Order' }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
