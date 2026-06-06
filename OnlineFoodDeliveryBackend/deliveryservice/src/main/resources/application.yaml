@@ -1,0 +1,58 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: delivery-service
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/delivery_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 20
+
+
+otp:
+  expiry-minutes: 1440
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, env, beans
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.delivery.service: DEBUG
+    org.springframework.security: INFO
+  file:
+    name: logs/delivery-service.log
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

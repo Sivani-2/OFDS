@@ -1,0 +1,225 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: API-GATEWAY-SERVICE
+
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+              - "https://8ltv80mf-4200.inc1.devtunnels.ms/"
+              - "http://localhost:63180"
+              - "http://localhost:58120/"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      default-filters:
+        - name: CircuitBreaker
+          args:
+            name: defaultCircuitBreaker
+            fallbackUri: forward:/fallback
+
+      routes:
+        - id: customer-service-public
+          uri: lb://CUSTOMER-SERVICE
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: customerServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: customer-service-protected
+          uri: lb://CUSTOMER-SERVICE
+          predicates:
+            - Path=/api/v1/customers/**
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: customerServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: order-service-cart
+          uri: lb://ORDER-MANAGEMENT-SERVICE
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: orderServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: order-service-orders
+          uri: lb://ORDER-MANAGEMENT-SERVICE
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: orderServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/v1/payments,/api/v1/payments/**   # ← fixed base path
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: paymentServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: menu-service-public-get
+          uri: lb://MENU-SERVICE
+          predicates:
+            - Path=/menu/**,/restaurants/**
+            - Method=GET
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: menuServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: menu-service-protected-write
+          uri: lb://MENU-SERVICE
+          predicates:
+            - Path=/menu/**,/restaurants/**
+            - Method=POST,PUT,DELETE
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: menuServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: restaurant-api-public-get
+          uri: lb://MENU-SERVICE
+          predicates:
+            - Path=/api/v1/restaurants,/api/v1/restaurants/**
+            - Method=GET
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: menuServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: restaurant-api-protected-write
+          uri: lb://MENU-SERVICE
+          predicates:
+            - Path=/api/v1/restaurants,/api/v1/restaurants/**
+            - Method=POST,PUT,DELETE
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: menuServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: delivery-service                            # ← simplified to one route
+          uri: lb://DELIVERY-SERVICE
+          predicates:
+            - Path=/api/delivery,/api/delivery/**
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: deliveryServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: otp-service
+          uri: lb://DELIVERY-SERVICE
+          predicates:
+            - Path=/api/otp/**
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: deliveryServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+        - id: notification-service
+          uri: lb://DELIVERY-SERVICE
+          predicates:
+            - Path=/api/notification/**
+          filters:
+            - JwtAuthFilter
+            - name: CircuitBreaker
+              args:
+                name: deliveryServiceCircuitBreaker
+                fallbackUri: forward:/fallback
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      customerServiceCircuitBreaker:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+      paymentServiceCircuitBreaker:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 2
+      orderServiceCircuitBreaker:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+      menuServiceCircuitBreaker:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+      deliveryServiceCircuitBreaker:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+      defaultCircuitBreaker:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+auth:
+  validate-url: http://localhost:8082/api/v1/auth/validate
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.cloud.circuitbreaker: INFO
+    com.cts.API_GATEWAY_SERVICE: DEBUG

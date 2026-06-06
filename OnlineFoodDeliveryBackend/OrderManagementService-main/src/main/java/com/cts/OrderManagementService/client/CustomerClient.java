@@ -1,0 +1,13 @@
+package com.cts.OrderManagementService.client;
+
+import com.cts.OrderManagementService.dto.CustomerResponse;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient(name = "CUSTOMER-SERVICE", path = "/api/v1/customers")
+public interface CustomerClient {
+
+    @GetMapping("/internal/{customerId}")
+    CustomerResponse getCustomerById(@PathVariable String customerId);
+}

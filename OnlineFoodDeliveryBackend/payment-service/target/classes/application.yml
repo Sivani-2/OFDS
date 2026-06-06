@@ -1,0 +1,115 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: PAYMENT-SERVICE
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/payment_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    # ↑ added createDatabaseIfNotExist=true — auto-creates DB if not present
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+    # ↑ disables WARN about open-in-view being true by default
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,metrics,loggers,beans,shutdown,circuitbreakers,retries"
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+    retries:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Payment Service for Online Food Delivery Application
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    # ↑ forces 127.0.0.1 registration — prevents LTIN666603 hostname DNS issues
+    lease-renewal-interval-in-seconds: 10
+    # ↑ heartbeat every 10s instead of default 30s — faster detection
+    lease-expiration-duration-in-seconds: 20
+    # ↑ declared dead after 20s instead of default 90s
+
+resilience4j:
+  retry:
+    instances:
+      paymentService:
+        max-attempts: 3
+        wait-duration: 2s
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - java.io.IOException
+          - java.net.ConnectException
+          - feign.RetryableException
+          - org.springframework.web.client.HttpServerErrorException
+        # NOTE: @Retry is NOT used on initiatePayment — it has DB write side effects
+        # Retrying a write creates duplicate payment records
+        # @Retry is only safe on pure read operations
+        # This retry config is available for read-only Feign calls if needed
+  circuitbreaker:
+    instances:
+      paymentService:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        # ↑ added — circuit won't open until at least 5 calls made
+        # prevents false opens on startup with 1-2 calls
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        # ↑ changed from 10s to 15s — payment service needs more recovery time
+        permitted-number-of-calls-in-half-open-state: 2
+        # ↑ changed from 3 to 2 — more conservative for financial operations
+        ignore-exceptions:
+          - com.cts.payment_service.exception.InvalidPaymentRequestException
+          # ↑ business error — order not found, invalid amount etc.
+          # circuit breaker should NOT count these as failures
+          # only real system failures (timeout, connection refused) should count
+          - com.cts.payment_service.exception.PaymentNotFoundException
+          # ↑ business error — payment record missing
+          - feign.FeignException$NotFound
+          # ↑ 404 from Order Service = order doesn't exist = business error
+          # NOT a system failure — circuit should stay closed
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+stripe:
+  secret-key: sk_test_51TWZpF61eAze5QGCwcscvjwXKehLaMFC5LnX4Au4HclSlFA4JvsXZmqwXfIiteRsqtDpf6Fz7RayZ8sDuDhZt0mr00fK7F1GPF
+  currency: inr
+
+logging:
+  level:
+    com.cts.payment_service: DEBUG
+    # ↑ shows all payment service logs including circuit breaker state changes
+    feign: DEBUG
+    # ↑ shows Feign request/response — useful to see what Order Service returns

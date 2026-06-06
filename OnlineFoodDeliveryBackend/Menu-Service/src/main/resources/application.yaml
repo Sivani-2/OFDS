@@ -1,0 +1,73 @@
+
+server:
+  port: 8083
+
+spring:
+  application:
+    name: menu-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/menu_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: menu-service
+    version: 1.0.0
+    description: Menu Management Microservice for Food Ordering Platform
+
+# Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    lease-renewal-interval-in-seconds: 10 # Send heartbeat every 10s (default 30)
+    lease-expiration-duration-in-seconds: 20 # If no heartbeat for 20s, I'm dead (default
+
+# Logging
+logging:
+  level:
+    com.foodorder.menuservice: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.springframework.web: INFO
+  file:
+    name: logs/menu-service.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file:    "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

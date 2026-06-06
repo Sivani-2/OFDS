@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.springframework</groupId>
+    <artifactId>gs-multi-module</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>API-GATEWAY-SERVICE</module>
+        <module>payment-service/payment-service</module>
+        <module>eureka-server/eureka-server</module>
+        <module>customer-service/customer-service</module>
+        <module>Delivery-Service (2)/Delivery-Service/deliveryservice</module>
+        <module>Menu-Service/Menu-Service</module>
+        <module>OrderManagementService-main/OrderManagementService-main</module>
+    </modules>
+</project>

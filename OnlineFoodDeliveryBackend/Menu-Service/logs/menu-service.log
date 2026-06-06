@@ -1,0 +1,1000 @@
+2026-05-19 00:02:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:07:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:12:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:16:00 [http-nio-8083-exec-10] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:16:00 [http-nio-8083-exec-10] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:16:00 [http-nio-8083-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:16:29 [http-nio-8083-exec-4] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:16:29 [http-nio-8083-exec-4] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:16:29 [http-nio-8083-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:17:09 [http-nio-8083-exec-6] INFO  c.c.M.controller.MenuController - GET /menu/popular
+2026-05-19 00:17:09 [http-nio-8083-exec-6] INFO  c.c.M.service.MenuServiceImpl - Fetching popular menu items
+2026-05-19 00:17:09 [http-nio-8083-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.deleted=0 
+        and mi1_0.available=1 
+    order by
+        mi1_0.price desc 
+    limit
+        ?, ?
+2026-05-19 00:17:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:22:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:27:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:31:39 [http-nio-8083-exec-2] INFO  c.c.M.controller.MenuController - GET /menu/1
+2026-05-19 00:31:39 [http-nio-8083-exec-2] INFO  c.c.M.service.MenuServiceImpl - Fetching itemId=1
+2026-05-19 00:31:39 [http-nio-8083-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.item_id=? 
+        and not(mi1_0.deleted)
+2026-05-19 00:32:07 [http-nio-8083-exec-3] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:32:07 [http-nio-8083-exec-3] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:32:07 [http-nio-8083-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:32:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:33:16 [http-nio-8083-exec-9] INFO  c.c.M.controller.MenuController - GET /menu/popular
+2026-05-19 00:33:16 [http-nio-8083-exec-9] INFO  c.c.M.service.MenuServiceImpl - Fetching popular menu items
+2026-05-19 00:33:16 [http-nio-8083-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.deleted=0 
+        and mi1_0.available=1 
+    order by
+        mi1_0.price desc 
+    limit
+        ?, ?
+2026-05-19 00:37:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:42:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:43:52 [http-nio-8083-exec-1] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:43:52 [http-nio-8083-exec-1] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:43:52 [http-nio-8083-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:44:37 [http-nio-8083-exec-10] INFO  c.c.M.controller.MenuController - GET /menu/filter
+2026-05-19 00:44:37 [http-nio-8083-exec-10] INFO  c.c.M.service.MenuServiceImpl - Filtering menu: minPrice=null, maxPrice=null, isVeg=null, cuisine=null, available=null, pincode=null
+2026-05-19 00:44:37 [http-nio-8083-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        not(mi1_0.deleted)
+2026-05-19 00:45:12 [http-nio-8083-exec-4] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:45:12 [http-nio-8083-exec-4] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:45:12 [http-nio-8083-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:45:38 [http-nio-8083-exec-6] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:45:38 [http-nio-8083-exec-6] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:45:38 [http-nio-8083-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:47:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:48:00 [http-nio-8083-exec-2] INFO  c.c.M.controller.MenuController - GET /restaurants/2/menu
+2026-05-19 00:48:00 [http-nio-8083-exec-2] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=2
+2026-05-19 00:48:00 [http-nio-8083-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:48:03 [http-nio-8083-exec-3] INFO  c.c.M.controller.MenuController - GET /restaurants/2/menu
+2026-05-19 00:48:03 [http-nio-8083-exec-3] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=2
+2026-05-19 00:48:03 [http-nio-8083-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:52:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:53:10 [http-nio-8083-exec-9] INFO  c.c.M.controller.MenuController - POST /restaurants/2/menu
+2026-05-19 00:53:10 [http-nio-8083-exec-9] INFO  c.c.M.service.MenuServiceImpl - Adding menu item for restaurantId=2
+2026-05-19 00:53:10 [http-nio-8083-exec-9] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        menu_items
+        (available, created_at, cuisine_type, deleted, description, image_url, is_veg, menu_name, pincode, price, restaurant_id, updated_at) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-05-19 00:53:10 [http-nio-8083-exec-5] INFO  c.c.M.controller.MenuController - GET /restaurants/2/menu
+2026-05-19 00:53:10 [http-nio-8083-exec-5] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=2
+2026-05-19 00:53:10 [http-nio-8083-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 00:57:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 00:58:01 [http-nio-8083-exec-10] INFO  c.c.M.controller.MenuController - GET /menu/popular
+2026-05-19 00:58:01 [http-nio-8083-exec-10] INFO  c.c.M.service.MenuServiceImpl - Fetching popular menu items
+2026-05-19 00:58:01 [http-nio-8083-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.deleted=0 
+        and mi1_0.available=1 
+    order by
+        mi1_0.price desc 
+    limit
+        ?, ?
+2026-05-19 00:58:13 [http-nio-8083-exec-4] INFO  c.c.M.controller.MenuController - GET /menu/filter
+2026-05-19 00:58:13 [http-nio-8083-exec-4] INFO  c.c.M.service.MenuServiceImpl - Filtering menu: minPrice=null, maxPrice=null, isVeg=null, cuisine=Indian, available=true, pincode=null
+2026-05-19 00:58:13 [http-nio-8083-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        not(mi1_0.deleted) 
+        and lower(mi1_0.cuisine_type)=? 
+        and mi1_0.available=?
+2026-05-19 00:58:24 [http-nio-8083-exec-6] INFO  c.c.M.controller.MenuController - GET /menu/filter
+2026-05-19 00:58:24 [http-nio-8083-exec-6] INFO  c.c.M.service.MenuServiceImpl - Filtering menu: minPrice=null, maxPrice=300.0, isVeg=null, cuisine=Indian, available=true, pincode=null
+2026-05-19 00:58:24 [http-nio-8083-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        not(mi1_0.deleted) 
+        and mi1_0.price<=? 
+        and lower(mi1_0.cuisine_type)=? 
+        and mi1_0.available=?
+2026-05-19 00:58:56 [http-nio-8083-exec-7] INFO  c.c.M.controller.MenuController - GET /menu/1
+2026-05-19 00:58:56 [http-nio-8083-exec-7] INFO  c.c.M.service.MenuServiceImpl - Fetching itemId=1
+2026-05-19 00:58:56 [http-nio-8083-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.item_id=? 
+        and not(mi1_0.deleted)
+2026-05-19 00:58:56 [http-nio-8083-exec-2] INFO  c.c.M.controller.MenuController - GET /menu/3
+2026-05-19 00:58:56 [http-nio-8083-exec-2] INFO  c.c.M.service.MenuServiceImpl - Fetching itemId=3
+2026-05-19 00:58:56 [http-nio-8083-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.item_id=? 
+        and not(mi1_0.deleted)
+2026-05-19 00:59:48 [http-nio-8083-exec-8] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 00:59:48 [http-nio-8083-exec-8] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 00:59:48 [http-nio-8083-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 01:01:12 [http-nio-8083-exec-1] INFO  c.c.M.controller.MenuController - GET /menu/popular
+2026-05-19 01:01:12 [http-nio-8083-exec-1] INFO  c.c.M.service.MenuServiceImpl - Fetching popular menu items
+2026-05-19 01:01:12 [http-nio-8083-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.deleted=0 
+        and mi1_0.available=1 
+    order by
+        mi1_0.price desc 
+    limit
+        ?, ?
+2026-05-19 01:02:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 01:02:26 [http-nio-8083-exec-4] INFO  c.c.M.controller.MenuController - GET /menu/popular
+2026-05-19 01:02:26 [http-nio-8083-exec-4] INFO  c.c.M.service.MenuServiceImpl - Fetching popular menu items
+2026-05-19 01:02:26 [http-nio-8083-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.deleted=0 
+        and mi1_0.available=1 
+    order by
+        mi1_0.price desc 
+    limit
+        ?, ?
+2026-05-19 01:07:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 01:12:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 01:16:02 [http-nio-8083-exec-7] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 01:16:02 [http-nio-8083-exec-7] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 01:16:02 [http-nio-8083-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 01:16:59 [http-nio-8083-exec-2] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 01:16:59 [http-nio-8083-exec-2] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 01:16:59 [http-nio-8083-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 01:17:18 [AsyncResolver-bootstrap-executor-0] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-05-19 01:17:38 [http-nio-8083-exec-3] INFO  c.c.M.controller.MenuController - GET /restaurants/1/menu
+2026-05-19 01:17:38 [http-nio-8083-exec-3] INFO  c.c.M.service.MenuServiceImpl - Fetching menu for restaurantId=1
+2026-05-19 01:17:38 [http-nio-8083-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        mi1_0.item_id,
+        mi1_0.available,
+        mi1_0.created_at,
+        mi1_0.cuisine_type,
+        mi1_0.deleted,
+        mi1_0.description,
+        mi1_0.image_url,
+        mi1_0.is_veg,
+        mi1_0.menu_name,
+        mi1_0.pincode,
+        mi1_0.price,
+        mi1_0.restaurant_id,
+        mi1_0.updated_at 
+    from
+        menu_items mi1_0 
+    where
+        mi1_0.restaurant_id=? 
+        and not(mi1_0.deleted) 
+    order by
+        mi1_0.item_id 
+    limit
+        ?, ?
+2026-05-19 01:18:29 [DiscoveryClient-HeartbeatExecutor-0] INFO  c.n.d.s.t.d.RedirectingEurekaHttpClient - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.sendHeartBeat(RestTemplateEurekaHttpClient.java:99)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:91)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:837)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1401)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:184)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:447)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:96)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:115)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:95)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 19 more
+
+2026-05-19 01:18:29 [DiscoveryClient-HeartbeatExecutor-0] WARN  c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-05-19 01:18:29 [DiscoveryClient-HeartbeatExecutor-0] INFO  c.n.d.s.t.d.RedirectingEurekaHttpClient - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.sendHeartBeat(RestTemplateEurekaHttpClient.java:99)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:837)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1401)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:184)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:447)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:96)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:115)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:95)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 20 more
+
+2026-05-19 01:18:29 [DiscoveryClient-HeartbeatExecutor-0] WARN  c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-05-19 01:18:29 [DiscoveryClient-HeartbeatExecutor-0] ERROR c.netflix.discovery.DiscoveryClient - DiscoveryClient_MENU-SERVICE/LTIN666224.cts.com:menu-service:8083 - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:837)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1401)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-05-19 01:18:39 [DiscoveryClient-CacheRefreshExecutor-0] INFO  c.n.d.s.t.d.RedirectingEurekaHttpClient - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on GET request for "http://localhost:8761/eureka/apps/delta": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://localhost:8761/eureka/apps/delta": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getApplicationsInternal(RestTemplateEurekaHttpClient.java:145)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getDelta(RestTemplateEurekaHttpClient.java:155)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:91)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.DiscoveryClient.getAndUpdateDelta(DiscoveryClient.java:1079)
+	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:960)
+	at com.netflix.discovery.DiscoveryClient.refreshRegistry(DiscoveryClient.java:1475)
+	at com.netflix.discovery.DiscoveryClient$CacheRefreshThread.run(DiscoveryClient.java:1442)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:184)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:447)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:96)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:115)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:95)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 22 more
+
+2026-05-19 01:18:39 [DiscoveryClient-CacheRefreshExecutor-0] WARN  c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/delta": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-05-19 01:18:39 [DiscoveryClient-CacheRefreshExecutor-0] INFO  c.n.d.s.t.d.RedirectingEurekaHttpClient - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on GET request for "http://localhost:8761/eureka/apps/delta": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://localhost:8761/eureka/apps/delta": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getApplicationsInternal(RestTemplateEurekaHttpClient.java:145)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getDelta(RestTemplateEurekaHttpClient.java:155)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.DiscoveryClient.getAndUpdateDelta(DiscoveryClient.java:1079)
+	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:960)
+	at com.netflix.discovery.DiscoveryClient.refreshRegistry(DiscoveryClient.java:1475)
+	at com.netflix.discovery.DiscoveryClient$CacheRefreshThread.run(DiscoveryClient.java:1442)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:184)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:447)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:96)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:115)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:95)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 23 more
+
+2026-05-19 01:18:39 [DiscoveryClient-CacheRefreshExecutor-0] WARN  c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/delta": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-05-19 01:18:39 [DiscoveryClient-CacheRefreshExecutor-0] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_MENU-SERVICE/LTIN666224.cts.com:menu-service:8083 - was unable to refresh its cache! This periodic background refresh will be retried in 30 seconds. status = Cannot execute request on any known server stacktrace = com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$7.execute(EurekaHttpClientDecorator.java:152)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getDelta(EurekaHttpClientDecorator.java:149)
+	at com.netflix.discovery.DiscoveryClient.getAndUpdateDelta(DiscoveryClient.java:1079)
+	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:960)
+	at com.netflix.discovery.DiscoveryClient.refreshRegistry(DiscoveryClient.java:1475)
+	at com.netflix.discovery.DiscoveryClient$CacheRefreshThread.run(DiscoveryClient.java:1442)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+
+2026-05-19 01:18:39 [DiscoveryClient-HeartbeatExecutor-0] INFO  c.n.d.s.t.d.RedirectingEurekaHttpClient - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.sendHeartBeat(RestTemplateEurekaHttpClient.java:99)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:837)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1401)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:184)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:447)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:96)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:115)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:95)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 20 more
+
+2026-05-19 01:18:39 [DiscoveryClient-HeartbeatExecutor-0] WARN  c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/MENU-SERVICE/LTIN666224.cts.com:menu-service:8083": Connect to http://localhost:8761 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-05-19 01:18:39 [DiscoveryClient-HeartbeatExecutor-0] ERROR c.netflix.discovery.DiscoveryClient - DiscoveryClient_MENU-SERVICE/LTIN666224.cts.com:menu-service:8083 - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:837)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1401)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
